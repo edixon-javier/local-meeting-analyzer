@@ -196,7 +196,7 @@ Dentro del Sandbox, la carpeta aparece en el escritorio. Marca cada punto:
 - [ ] Ctrl+Shift+R con la ventana minimizada inicia o detiene la grabación.
 - [ ] Desinstala desde Configuración → Aplicaciones: no debe dar error.
 
-**Si algo falla:** en Ajustes → "Copiar diagnóstico", pega el texto en un archivo y tráemelo junto con lo que hiciste. Los registros están en `%APPDATA%\Local Meeting Analyzer\logs`.
+**Si algo falla:** en Ajustes → "Copiar diagnóstico", pega el texto en un archivo y tráemelo junto con lo que hiciste. Los registros están en `%APPDATA%\local-meeting-analyzer\logs`.
 
 ---
 

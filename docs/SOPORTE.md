@@ -43,8 +43,8 @@ Ubicación:
 
 | Instalación | Carpeta de registros |
 |---|---|
-| Instalador `.exe` (NSIS) | `%APPDATA%\Local Meeting Analyzer\logs` |
-| Microsoft Store (MSIX) | Windows la redirige a `%LOCALAPPDATA%\Packages\<nombre del paquete>\LocalCache\Roaming\Local Meeting Analyzer\logs` |
+| Instalador `.exe` (NSIS) | `%APPDATA%\local-meeting-analyzer\logs` |
+| Microsoft Store (MSIX) | Windows la redirige a `%LOCALAPPDATA%\Packages\<nombre del paquete>\LocalCache\Roaming\local-meeting-analyzer\logs` |
 | Desarrollo (`npm run dev`) | `main.log` en `%APPDATA%\local-meeting-analyzer\logs` y `backend.log` en `backend\logs` |
 
 Lo más cómodo es **Ajustes > Ayuda y soporte > Abrir carpeta de registros**, que abre la carpeta correcta en cada caso.

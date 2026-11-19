@@ -8,7 +8,7 @@ Contrato:
   en modo empaquetado), config.json, recordings/ y logs/ viven dentro de esa carpeta.
 - Sin la variable, en desarrollo se conservan las ubicaciones históricas
   (backend/config.json, backend/recordings, backend/logs). Si el backend corre
-  congelado (PyInstaller) sin la variable, se usa %APPDATA%/Local Meeting Analyzer,
+  congelado (PyInstaller) sin la variable, se usa %APPDATA%/local-meeting-analyzer,
   porque la carpeta de instalación puede ser de solo lectura (MSIX).
 - MEETING_ANALYZER_BIN_DIR: carpeta opcional con ffmpeg.exe empaquetado. Si no está
   definida se usa <raíz>/bin, y en última instancia "ffmpeg" del PATH.
@@ -21,7 +21,8 @@ import sys
 
 DATA_DIR_ENV = "MEETING_ANALYZER_DATA_DIR"
 BIN_DIR_ENV = "MEETING_ANALYZER_BIN_DIR"
-APP_DIR_NAME = "Local Meeting Analyzer"
+# Mismo nombre que la carpeta userData de Electron (app.getName() = "name" de package.json)
+APP_DIR_NAME = "local-meeting-analyzer"
 
 
 def is_frozen() -> bool:

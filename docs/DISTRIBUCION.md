@@ -25,8 +25,8 @@ resources/
 
 | Instalación | Carpeta de datos |
 |---|---|
-| NSIS (`.exe`) | `%APPDATA%\Local Meeting Analyzer\` (se conserva al desinstalar) |
-| Microsoft Store | Windows la redirige a `%LOCALAPPDATA%\Packages\<PFN>\LocalCache\Roaming\Local Meeting Analyzer\` (se borra al desinstalar) |
+| NSIS (`.exe`) | `%APPDATA%\local-meeting-analyzer\` (se conserva al desinstalar) |
+| Microsoft Store | Windows la redirige a `%LOCALAPPDATA%\Packages\<PFN>\LocalCache\Roaming\local-meeting-analyzer\` (se borra al desinstalar) |
 | Desarrollo (`npm run dev`) | Sin cambios: `backend/config.json` y `backend/recordings/` |
 
 Los modelos de Whisper **no** van en el paquete: se descargan de Hugging Face la primera vez (`%USERPROFILE%\.cache\huggingface`).

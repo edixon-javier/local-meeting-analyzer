@@ -31,7 +31,7 @@ La App funciona **en tu equipo**. El Titular **no recibe, no almacena y no tiene
 Todos los datos se guardan **localmente**, en la carpeta de tu perfil de usuario:
 
 ```
-%APPDATA%\Local Meeting Analyzer\
+%APPDATA%\local-meeting-analyzer\
 ```
 
 En la versión de Microsoft Store (MSIX), Windows redirige esa ubicación a la carpeta privada del paquete de la App. El contenido es el mismo.
@@ -115,7 +115,7 @@ La App conserva tus datos **hasta que tú los elimines**. No hay borrado automá
 - **Eliminar un dictado:** desde el **historial de dictados** de la App; se eliminan su audio y su archivo JSON.
 - **Eliminar tus claves API:** quítalas en Ajustes o borra `config.json`.
 - **Eliminar conversaciones del chat:** bórralas desde la lista de conversaciones del chat; también se eliminan al desinstalar la App.
-- **Eliminar todo:** desinstala la App y borra la carpeta `%APPDATA%\Local Meeting Analyzer\`. En la versión de Microsoft Store, Windows suele eliminar también los datos privados del paquete al desinstalar; si quieres asegurarte, borra antes tus grabaciones desde el Historial y comprueba que la carpeta ya no exista.
+- **Eliminar todo:** desinstala la App y borra la carpeta `%APPDATA%\local-meeting-analyzer\`. En la versión de Microsoft Store, Windows suele eliminar también los datos privados del paquete al desinstalar; si quieres asegurarte, borra antes tus grabaciones desde el Historial y comprueba que la carpeta ya no exista.
 - **Datos enviados a servicios en la nube:** borrarlos en tu equipo no los elimina de OpenAI, Anthropic, Google o Groq. Su conservación se rige por los términos de cada servicio; consúltalos o contacta con ellos.
 - **Copias de seguridad:** si copiaste archivos a otros lugares (nube, discos externos, correo), debes eliminarlos allí por tu cuenta.
 
@@ -141,7 +141,7 @@ La App no está dirigida a menores de 13 años (o a la edad mínima aplicable en
 
 Como los datos **nunca llegan al Titular**, los controlas tú directamente y en todo momento:
 
-- **Acceso:** puedes abrir la carpeta `%APPDATA%\Local Meeting Analyzer\` y ver todo lo que la App guarda. Los archivos usan formatos abiertos (MP3 y JSON).
+- **Acceso:** puedes abrir la carpeta `%APPDATA%\local-meeting-analyzer\` y ver todo lo que la App guarda. Los archivos usan formatos abiertos (MP3 y JSON).
 - **Rectificación:** puedes corregir los nombres de los hablantes y editar el contenido desde la App.
 - **Eliminación:** puedes borrar grabaciones desde el Historial o borrar toda la carpeta (véase la sección 7).
 - **Portabilidad:** puedes copiar tus archivos o exportar el acta de una reunión.

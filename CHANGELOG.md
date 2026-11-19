@@ -13,6 +13,30 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 El historial anterior al 1.6.0 se reconstruyó a partir de las etiquetas y de los commits del repositorio.
 
+## [1.6.3] - 2026-11-19
+
+### Corregido
+
+- **La ventana podía no aparecer nunca al abrir la aplicación.** En perfiles de Windows con permisos personalizados
+  (por ejemplo, herramientas que añaden sus propias ACL a `%LOCALAPPDATA%`), la instalación por usuario heredaba
+  permisos sin lectura para las identidades del sandbox de Chromium y los procesos GPU/renderizador se cerraban al
+  arrancar. El instalador ahora concede esa lectura sobre la carpeta de instalación, como tiene por defecto
+  "Program Files". No afecta a otros usuarios del equipo.
+- **Servidor MCP independiente sin reuniones.** El backend congelado ejecutado sin `MEETING_ANALYZER_DATA_DIR`
+  (`meeting-backend.exe --mcp`, como lo lanzan Claude Desktop o Cursor) buscaba los datos en
+  `%APPDATA%\Local Meeting Analyzer`, pero la aplicación los guarda en `%APPDATA%\local-meeting-analyzer` (la
+  carpeta `userData` de Electron). Ahora ambos usan la misma carpeta, y la documentación y la política de
+  privacidad indican la ruta correcta. Los datos de la aplicación no cambian de sitio.
+
+### Documentación
+
+- README: la lista de herramientas MCP refleja las seis reales (se elimina `list_pending_tasks()`, que no existe,
+  y se añaden `list_meetings`, `get_all_action_items` y `export_action_items`).
+- README y `docs/MCP-INTEGRACION.md`: la búsqueda del historial se describe como lo que es (ranking por palabras
+  clave, sin embeddings) y se aclara que el asistente que usa el servidor MCP puede enviar a su proveedor en la
+  nube la información que consulte.
+- README: el modelo alternativo para equipos con poca RAM es `qwen3:1.7b` (Qwen3 no tiene versión 1.5B).
+
 ## [1.6.2] - 2026-10-16
 
 ### Corregido

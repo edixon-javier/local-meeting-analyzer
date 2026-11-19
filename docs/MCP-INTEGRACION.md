@@ -1,6 +1,6 @@
 # Integración con Model Context Protocol (MCP)
 
-Local Meeting Analyzer incluye un servidor nativo **Model Context Protocol (MCP)** que permite a modelos y agentes de IA (como Claude Desktop, Cursor, Antigravity, VS Code, etc.) acceder de manera controlada y 100% privada a los datos de tus reuniones.
+Local Meeting Analyzer incluye un servidor nativo **Model Context Protocol (MCP)** que permite a modelos y agentes de IA (como Claude Desktop, Cursor, Antigravity, VS Code, etc.) acceder de manera controlada a los datos de tus reuniones.
 
 ---
 
@@ -20,7 +20,7 @@ Local Meeting Analyzer incluye un servidor nativo **Model Context Protocol (MCP)
 | `get_meeting_summary` | Obtiene el resumen ejecutivo estructurado, acuerdos, tareas y notas de una reunión. | `meeting_identifier` (nombre de archivo `.wav` o `.json`, o ruta) |
 | `get_meeting_transcript` | Obtiene la transcripción completa y opcionalmente los segmentos de diálogo por hablante con marcas de tiempo. | `meeting_identifier`, `include_segments` (bool) |
 | `get_all_action_items` | Extrae y consolida todas las tareas y compromisos pendientes entre todas las reuniones del historial. | `filter_completed` (opcional: True/False/None) |
-| `search_meetings` | Búsqueda semántica y por palabras clave en transcripciones y resúmenes de todo el historial. | `query` (str), `max_results` (int, defecto: 5) |
+| `search_meetings` | Búsqueda por palabras clave en transcripciones y resúmenes de todo el historial. | `query` (str), `max_results` (int, defecto: 5) |
 
 ---
 
@@ -46,7 +46,7 @@ No necesitas Python: el ejecutable del backend incluye el servidor MCP (`meeting
     "local-meeting-analyzer": {
       "command": "C:\\Users\\TU_USUARIO\\AppData\\Local\\Programs\\Local Meeting Analyzer\\resources\\backend\\meeting-backend.exe",
       "args": ["--mcp"],
-      "env": { "MEETING_ANALYZER_DATA_DIR": "C:\\Users\\TU_USUARIO\\AppData\\Roaming\\Local Meeting Analyzer" }
+      "env": { "MEETING_ANALYZER_DATA_DIR": "C:\\Users\\TU_USUARIO\\AppData\\Roaming\\local-meeting-analyzer" }
     }
   }
 }

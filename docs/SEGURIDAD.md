@@ -99,7 +99,7 @@ Para repositorios de una cuenta personal es gratis. Si el repositorio pertenece 
 
 ## 5. La clave de OpenAI se guarda sin cifrar en disco
 
-Desde la versión 1.6.0, `GET /config` devuelve la clave **enmascarada** y los registros enmascaran cualquier `sk-...`. Aun así, la aplicación la guarda **sin cifrar** en `config.json` (en `%APPDATA%\Local Meeting Analyzer` cuando está instalada), y cualquier proceso que se ejecute con el mismo usuario de Windows puede leerla. Mejora futura recomendada:
+Desde la versión 1.6.0, `GET /config` devuelve la clave **enmascarada** y los registros enmascaran cualquier `sk-...`. Aun así, la aplicación la guarda **sin cifrar** en `config.json` (en `%APPDATA%\local-meeting-analyzer` cuando está instalada), y cualquier proceso que se ejecute con el mismo usuario de Windows puede leerla. Mejora futura recomendada:
 
 - Cifrarla con **Electron `safeStorage`** (usa DPAPI en Windows) en el proceso principal y guardar solo el valor cifrado, o
 - usar **DPAPI** directamente desde el backend (con `ctypes`, sin dependencias nuevas).

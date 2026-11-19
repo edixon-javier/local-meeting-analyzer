@@ -51,8 +51,8 @@ Las herramientas tradicionales de transcripción (Otter, Fireflies, Zoom AI Comp
 - ⚡ **Transcripción Ultrarrápida con Faster-Whisper**: Motor optimizado con CTranslate2 para CPU (AVX2) o GPU NVIDIA. Transcribe palabra por palabra en tiempo real con latencia mínima y soporte para múltiples idiomas.
 - 🧠 **Minutas y Extracción Estructurada con Ollama**: Genera resúmenes ejecutivos, acuerdos clave, listas de tareas con responsables y análisis de tono mediante modelos locales abiertos (modelo por defecto: `qwen3:4b`, compatible con `phi3`, `llama3`). *(Opción de conectar OpenAI, Claude, Gemini o Groq si introduces tu propia clave API).*
 - 👥 **Diarización Contextual por Texto**: Separa las intervenciones de los participantes analizando la estructura del diálogo mediante el modelo de lenguaje (sin requerir biometría de voz), permitiendo renombrar interlocutores en un solo clic ("Hablante A" → "Carlos - Lead Arch").
-- 💬 **Bóveda RAG & Chat Global**: Realiza preguntas sobre una reunión específica o busca información semántica cruzada sobre todo tu historial acumulado de reuniones guardadas en JSON local.
-- 🤖 **Servidor MCP Nativo (Model Context Protocol)**: Conecta tus grabaciones locales directamente a entornos como **Claude Desktop**, **Cursor** o **Antigravity** sin exponer tus datos a Internet.
+- 💬 **Bóveda RAG & Chat Global**: Realiza preguntas sobre una reunión específica o pregunta sobre todo tu historial: un ranking por palabras clave (sin embeddings) elige las reuniones relevantes de tus JSON locales y el modelo responde con ese contexto.
+- 🤖 **Servidor MCP Nativo (Model Context Protocol)**: Conecta tus grabaciones locales directamente a entornos como **Claude Desktop**, **Cursor** o **Antigravity**. El servidor solo escucha en tu equipo (`127.0.0.1`), pero el asistente que lo usa puede enviar a su proveedor en la nube la información que consulte.
 - 🎧 **Gestión y Exportación Inmediata**: Escucha o exporta grabaciones a MP3 comprimido, genera minutas en PDF o Markdown y abre el directorio local con un solo clic.
 - 🎨 **Interfaz Dark Mode de Nivel Profesional**: Construida con Electron, React 18 y Tailwind CSS, ofreciendo animaciones suaves, atajos de teclado globales y soporte offline continuo.
 
@@ -107,7 +107,7 @@ flowchart TD
    ```bash
    ollama run qwen3:4b
    ```
-   *(Alternativa para equipos con menos memoria RAM: `ollama run qwen3:1.5b` o `llama3.2:1b`).*
+   *(Alternativa para equipos con menos memoria RAM: `ollama run qwen3:1.7b` o `llama3.2:1b`).*
 2. **Ejecuta Local Meeting Analyzer**: Acepta el aviso ético de consentimiento la primera vez.
 3. **Inicia tu grabación**: Haz clic en el botón principal o utiliza el atajo global **`Ctrl + Shift + R`**.
 
@@ -198,10 +198,14 @@ Añade la siguiente sección a tu archivo de configuración (ej. `claude_desktop
 ```
 
 ### Herramientas MCP Expuestas:
-- `search_meetings(query)`: Búsqueda semántica cruzada en el historial.
-- `get_meeting_summary(meeting_id)`: Obtiene minutas, acuerdos y puntos de acción.
-- `get_meeting_transcript(meeting_id)`: Devuelve la transcripción completa con marcas de tiempo.
-- `list_pending_tasks()`: Extrae las tareas pendientes generadas en tus reuniones.
+- `list_meetings()`: Lista las reuniones con su categoría, tono y resumen previo.
+- `get_meeting_summary(meeting_identifier)`: Obtiene minutas, acuerdos y puntos de acción.
+- `get_meeting_transcript(meeting_identifier, include_segments)`: Devuelve la transcripción completa y, opcionalmente, los segmentos por hablante con marcas de tiempo.
+- `get_all_action_items(filter_completed)`: Consolida las tareas de todo el historial (pendientes, completadas o todas).
+- `export_action_items(format, filter_completed, meeting_identifier)`: Exporta tareas a `.ics` o `.csv`.
+- `search_meetings(query, max_results)`: Búsqueda por palabras clave en transcripciones y resúmenes de todo el historial.
+
+> **Privacidad:** el servidor MCP solo funciona en tu equipo, pero el asistente que lo usa (Claude Desktop, Cursor…) puede enviar a su proveedor en la nube la información que consulte. Si quieres que nada salga de tu PC, úsalo con un cliente conectado a un modelo local.
 
 Consulta la guía técnica en [docs/MCP-INTEGRACION.md](docs/MCP-INTEGRACION.md).
 
@@ -212,7 +216,7 @@ Consulta la guía técnica en [docs/MCP-INTEGRACION.md](docs/MCP-INTEGRACION.md)
 > [!IMPORTANT]
 > Tus reuniones contienen propiedad intelectual, secretos comerciales y datos personales. Por diseño, Local Meeting Analyzer adopta un modelo estricto de confianza cero en la nube:
 
-1. **Almacenamiento Local**: Todo se guarda exclusivamente en `%APPDATA%\Local Meeting Analyzer\`.
+1. **Almacenamiento Local**: Todo se guarda exclusivamente en `%APPDATA%\local-meeting-analyzer\`.
 2. **Cero Telemetría**: La aplicación no incluye trackers de analíticas, publicidad ni identificadores personales.
 3. **Nube Estrictamente Opcional**: Ningún audio ni dato sale a Internet por defecto. Solo se conectará a servicios remotos (OpenAI, Claude, Gemini o Groq) si decides activarlos voluntariamente con tu propia clave API en los Ajustes.
 4. **Recomendación de Cifrado**: Los archivos locales no se cifran por defecto; se recomienda habilitar **BitLocker** en la unidad del sistema.
